@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GTA VI 警频台词 · 分册目录</title>
+<style>
+:root{
+  --paper:#f6f5f2;--card:#fff;--ink:#16161a;--ink-2:#3d3d45;--muted:#8a8a94;
+  --line:#e5e3dd;--accent:#a8342a;
+  --shadow:0 1px 2px rgba(20,18,14,.05),0 8px 24px -12px rgba(20,18,14,.14);
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+::selection{background:#f3d9d5}
+header.top{padding:30px 40px 22px;max-width:1180px;margin:0 auto;position:relative}
+nav.pages{position:absolute;right:40px;top:30px;display:flex;gap:4px;background:#eceae5;padding:3px;border-radius:9px}
+nav.pages a{font-size:12.5px;color:#6d6d76;text-decoration:none;padding:5px 11px;border-radius:6px;transition:.12s;white-space:nowrap}
+nav.pages a:hover{color:var(--ink)}
+nav.pages a.on{background:#fff;color:var(--ink);font-weight:650;box-shadow:0 1px 2px rgba(0,0,0,.09)}
+.kicker{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px}
+h1{margin:0;font-size:30px;line-height:1.25;letter-spacing:-.01em;font-weight:750;padding-right:270px}
+h1 small{display:block;font-size:14px;font-weight:450;color:var(--muted);margin-top:8px}
+.statrow{display:flex;flex-wrap:wrap;margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+.stat{padding-right:32px;margin-right:32px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0;margin-right:0;padding-right:0}
+.stat b{display:block;font-size:21px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:11.5px;color:var(--muted);letter-spacing:.06em;margin-top:2px}
+
+main{max-width:1180px;margin:0 auto;padding:10px 40px 40px}
+h2{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:22px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:14px 16px;text-decoration:none;color:inherit;
+  display:flex;flex-direction:column;gap:1px;box-shadow:var(--shadow);transition:.14s}
+.card:hover{border-color:#cfccc4;transform:translateY(-1px)}
+.card .ch{font-family:var(--mono);font-size:19px;font-weight:700;letter-spacing:-.02em}
+.card .cn{font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.card .cv{font-size:11px;color:var(--muted)}
+
+.note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;color:var(--muted);font-size:12.5px;line-height:1.75;margin-top:26px}
+.note b{color:var(--ink-2);font-weight:650}
+.note code{font-family:var(--mono);font-size:11.5px;background:#f1efe9;padding:1px 5px;border-radius:4px;color:#5c5c66}
+@media(max-width:860px){
+  header.top{padding:20px 16px 14px}h1{font-size:23px;padding-right:0}
+  nav.pages{position:static;margin-bottom:12px;width:fit-content}
+  main{padding-left:16px;padding-right:16px}
+  .stat{padding-right:16px;margin-right:16px}.stat b{font-size:16px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <nav class="pages">
+    <a href="../GTA6-1-电台播客-中英对照.html">电台 / 播客</a>
+    <a href="../GTA6-2-歌词-中英对照.html">歌词</a>
+    <a href="../GTA6-3-NPC对话-中英对照.html">NPC 对话</a>
+    <a href="index.html" class="on">警频</a>
+  </nav>
+  <div class="kicker">GTA VI · 警用无线电 / 调度台词</div>
+  <h1>警频台词全集 · 分册目录
+    <small>按英文首字母分卷，每册 4 万句；点字母进入该卷第一册，册内可搜索、可前后翻页</small>
+  </h1>
+  <div class="statrow">
+    <div class="stat"><b>__TOTAL__</b><span>去重后台词条数</span></div>
+    <div class="stat"><b>__BOOKS__</b><span>字母卷</span></div>
+    <div class="stat"><b>__VOLS__</b><span>分册数</span></div>
+    <div class="stat"><b>4</b><span>说话人频道</span></div>
+  </div>
+</header>
+
+<main>
+  <h2>按首字母进入</h2>
+  <div class="grid">__CARDS__</div>
+
+  <div class="note">
+    <b>关于这份数据</b><br>
+    取自官方 <code>v2.2.5</code> 四库版包内 <code>police/unified.subtitles.zh-Hans.sqlite</code>，zstd 解压后 351 MB。
+    原始 1,112,704 条，按「英文 + 中文」去重后 <b>1,084,726</b> 条，正好比 Excel 单表上限（1,048,576 行）多 3.6 万行，
+    所以拆成多册浏览。<br>
+    <b>为什么分册</b>：全量文本约 140 MB，单页塞不下；按首字母分卷符合查词习惯，每册 4 万句约 5 MB，打开即用。<br>
+    <b>注意</b>：警频每条都是独立音轨，起始时间恒为 0，页面只显示该句时长；搜索仅在当前册内生效，跨册请用上方字母索引跳转。
+  </div>
+</main>
+
+</body>
+</html>

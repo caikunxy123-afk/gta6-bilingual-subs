@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root{
+  --paper:#f6f5f2;--card:#fff;--ink:#16161a;--ink-2:#3d3d45;--muted:#8a8a94;
+  --line:#e5e3dd;--line-2:#efeee9;--accent:#a8342a;
+  --s0:#2f5d7c;--s1:#7a7a84;--s2:#8a6a1f;--s3:#5d6b5a;
+  --shadow:0 1px 2px rgba(20,18,14,.05),0 8px 24px -12px rgba(20,18,14,.14);
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+::selection{background:#f3d9d5}
+header.top{padding:26px 40px 18px;max-width:1180px;margin:0 auto;position:relative}
+nav.pages{position:absolute;right:40px;top:26px;display:flex;gap:4px;background:#eceae5;padding:3px;border-radius:9px}
+nav.pages a{font-size:12.5px;color:#6d6d76;text-decoration:none;padding:5px 11px;border-radius:6px;transition:.12s;white-space:nowrap}
+nav.pages a:hover{color:var(--ink)}
+nav.pages a.on{background:#fff;color:var(--ink);font-weight:650;box-shadow:0 1px 2px rgba(0,0,0,.09)}
+.kicker{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px}
+h1{margin:0;font-size:28px;line-height:1.25;letter-spacing:-.01em;font-weight:750;padding-right:270px}
+h1 small{display:block;font-size:13.5px;font-weight:450;color:var(--muted);margin-top:7px;padding-right:0}
+h1 small code{font-family:var(--mono);font-size:12px;background:#eceae5;padding:1px 5px;border-radius:4px;color:#5c5c66}
+
+.toolbar{position:sticky;top:0;z-index:40;background:rgba(246,245,242,.93);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--line)}
+.tb-in{max-width:1180px;margin:0 auto;padding:11px 40px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.search{position:relative;flex:1 1 280px;min-width:220px}
+.search input{width:100%;height:38px;border:1px solid var(--line);border-radius:9px;background:var(--card);padding:0 70px 0 36px;font-size:14px;color:var(--ink);outline:none;font-family:inherit;transition:.15s}
+.search input:focus{border-color:#c9c6bd;box-shadow:0 0 0 3px rgba(168,52,42,.08)}
+.search .ico{position:absolute;left:12px;top:10px;color:var(--muted);pointer-events:none}
+.search .kbd{position:absolute;right:10px;top:8px;font-size:11px;color:var(--muted);pointer-events:none}
+.search .kbd kbd{font-family:var(--mono);font-size:10.5px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 5px;background:#fbfaf8;color:#7a7a84}
+.search .clr{position:absolute;right:8px;top:7px;width:24px;height:24px;border:0;border-radius:6px;background:#eeece7;color:#6a6a72;cursor:pointer;display:none;font-size:15px;line-height:1}
+.search.has .clr{display:block}.search.has .kbd{display:none}
+.modes{display:flex;background:#eceae5;border-radius:9px;padding:3px;gap:2px}
+.modes button{border:0;background:transparent;color:#6d6d76;font-family:inherit;font-size:12.5px;padding:5px 11px;border-radius:6px;cursor:pointer;white-space:nowrap;transition:.12s}
+.modes button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.09);font-weight:600}
+
+.bar{max-width:1180px;margin:0 auto;padding:0 40px 10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink-2);font-family:inherit;font-size:12.5px;padding:5px 11px;border-radius:20px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;transition:.12s}
+.chip:hover{border-color:#d3d0c8}
+.chip .n{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip.on .n{color:rgba(255,255,255,.62)}
+.dot{width:7px;height:7px;border-radius:50%;flex:none}
+.cnt{margin-left:auto;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.strip{max-width:1180px;margin:0 auto;padding:0 40px 10px;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.strip a{font-size:11.5px;color:#6d6d76;text-decoration:none;padding:2px 6px;border-radius:5px;border:1px solid transparent;font-family:var(--mono)}
+.strip a:hover{background:#eceae5;color:var(--ink)}
+.strip a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.strip .lbl{font-size:11px;color:#a9a9b2;margin-right:4px;letter-spacing:.06em}
+
+main{max-width:1180px;margin:0 auto;padding:8px 40px 20px}
+ol.cues{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+.cue{display:flex;gap:12px;padding:8px 16px;border-bottom:1px solid var(--line-2);border-left:2px solid transparent;cursor:pointer;transition:background .1s}
+.cue:last-child{border-bottom:0}
+.cue:hover{background:#fbfaf7;border-left-color:#ddd9d0}
+.cue .d{font-family:var(--mono);font-size:10.5px;color:#b3b3bb;flex:none;width:36px;text-align:right;padding-top:4px;font-variant-numeric:tabular-nums;user-select:none}
+.spk{flex:none;font-size:9.5px;font-weight:700;letter-spacing:.02em;padding:2px 5px;border-radius:4px;height:16px;margin-top:3px;white-space:nowrap}
+.s0{color:var(--s0);background:color-mix(in srgb,var(--s0) 11%,#fff)}
+.s1{color:var(--s1);background:#f1f0ec}
+.s2{color:var(--s2);background:color-mix(in srgb,var(--s2) 13%,#fff)}
+.s3{color:var(--s3);background:color-mix(in srgb,var(--s3) 13%,#fff)}
+.cue .txt{min-width:0;flex:1;display:flex;flex-direction:column;gap:1px}
+.cue .en{color:#6f6f79;font-size:13.5px;line-height:1.5;margin:0}
+.cue .zh{color:var(--ink);font-size:15px;line-height:1.6;margin:0}
+mark{background:#fbe8a8;color:inherit;border-radius:2px;padding:0 1px}
+main.m-zh .cue .txt{flex-direction:column-reverse}
+main.m-zh .cue .en{font-size:12.5px;color:#9a9aa4}
+main.m-en .cue .zh{display:none}
+main.m-en .cue .en{color:var(--ink);font-size:14.5px}
+
+.pager{max-width:1180px;margin:14px auto 0;padding:0 40px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.pager a,.pager span{font-size:13px;text-decoration:none;color:var(--ink-2);border:1px solid var(--line);background:var(--card);padding:7px 14px;border-radius:8px;transition:.12s}
+.pager a:hover{background:#f4f2ee}
+.pager .dis{color:#c3c3ca;background:#f7f6f3;pointer-events:none}
+.pager .mid{font-family:var(--mono);font-size:12px;color:var(--muted);border:0;background:transparent}
+.more{max-width:1180px;margin:0 auto;padding:14px;text-align:center;color:var(--muted);font-size:12.5px}
+
+footer{max-width:1180px;margin:0 auto;padding:26px 40px 60px;color:var(--muted);font-size:12.5px;line-height:1.75}
+footer .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+footer b{color:var(--ink-2);font-weight:650}
+footer code{font-family:var(--mono);font-size:11.5px;background:#f1efe9;padding:1px 5px;border-radius:4px;color:#5c5c66}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);z-index:99;background:#1d1d22;color:#fff;font-size:13px;padding:9px 16px;border-radius:8px;opacity:0;pointer-events:none;transition:.2s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:860px){
+  header.top{padding:20px 16px 14px}h1{font-size:22px;padding-right:0}
+  nav.pages{position:static;margin-bottom:12px;width:fit-content}
+  .tb-in,.bar,.strip,main,.pager,footer{padding-left:16px;padding-right:16px}
+  .cue{padding:8px 10px;gap:8px}.cue .d{width:30px}
+  .spk{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <nav class="pages">
+    <a href="../GTA6-1-电台播客-中英对照.html">电台 / 播客</a>
+    <a href="../GTA6-2-歌词-中英对照.html">歌词</a>
+    <a href="../GTA6-3-NPC对话-中英对照.html">NPC 对话</a>
+    <a href="index.html" class="on">警频</a>
+  </nav>
+  <div class="kicker">GTA VI · 警用无线电 / 调度台词</div>
+  <h1>警频 · __LABEL__ 卷 第 __VOL__ 册
+    <small>本册第 __FROM__ – __TO__ 句（按英文首字母排序）　全库 __TOTAL__ 句 · 本卷共 __VOLS__ 册</small>
+  </h1>
+</header>
+
+<div class="toolbar">
+  <div class="tb-in">
+    <div class="search" id="swrap">
+      <svg class="ico" width="15" height="15" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.6" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="在本册内搜索中英文（跨册请用字母索引跳转）" autocomplete="off" spellcheck="false">
+      <div class="kbd"><kbd>/</kbd></div>
+      <button class="clr" id="clr" title="清空">×</button>
+    </div>
+    <div class="modes" id="modes">
+      <button data-m="both" class="on">双语</button>
+      <button data-m="zh">中文优先</button>
+      <button data-m="en">仅原文</button>
+    </div>
+  </div>
+  <div class="bar" id="chips"><span class="cnt" id="cnt"></span></div>
+  <div class="strip"><span class="lbl">卷</span>__STRIP__</div>
+</div>
+
+<main id="list" class="m-both"><ol class="cues" id="ul"></ol></main>
+<div class="more" id="more"></div>
+
+<div class="pager">
+  <a id="prev" class="__PREVCLS__" href="__PREV__">← 上一册</a>
+  <span class="mid">__VOL__ / __VOLS__</span>
+  <a id="next" class="__NEXTCLS__" href="__NEXT__">下一册 →</a>
+</div>
+<div class="pager" style="justify-content:center;margin-top:8px">
+  <a href="index.html">返回目录</a>
+</div>
+
+<footer>
+  <div class="card">
+    <b>关于警频数据</b><br>
+    取自官方 <code>v2.2.5</code> 四库版包内 <code>police/unified.subtitles.zh-Hans.sqlite</code>（zstd 解压后 351 MB），
+    原始 <code>1,112,704</code> 条，按「英文 + 中文」去重后 <code>1,084,726</code> 条，按英文首字母分卷、每册 4 万句。<br>
+    <div style="margin-top:8px">
+      <b>说明</b>：警频每条都是独立音轨，起始时间恒为 0，故只显示该句时长；说话人 96.6% 为「Central/heli dispatch」，
+      其余为空中扩音、机场塔台与无标注。搜索仅在当前册内生效。
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>window.DATA=__DATA__;</script>
+<script>
+(function(){
+const D=window.DATA, CU=D.cues, SPK=['调度中心','无标注','空中扩音','机场塔台'];
+const fmt=n=>n.toLocaleString('en-US');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function hl(s,q){ if(!q) return esc(s);
+  const low=s.toLowerCase(), ql=q.toLowerCase(); let out='',i=0;
+  for(;;){const j=low.indexOf(ql,i); if(j<0){out+=esc(s.slice(i));break;}
+    out+=esc(s.slice(i,j))+'<mark>'+esc(s.slice(j,j+q.length))+'</mark>'; i=j+q.length;}
+  return out; }
+const lowS=new Array(CU.length), lowZ=new Array(CU.length);
+CU.forEach((c,i)=>{lowS[i]=c[0].toLowerCase();lowZ[i]=c[1].toLowerCase();});
+
+const ul=document.getElementById('ul'), more=document.getElementById('more'), cntEl=document.getElementById('cnt');
+const chipsEl=document.getElementById('chips');
+let spk=-1, view=[], done=0;
+const SC=['var(--s0)','var(--s1)','var(--s2)','var(--s3)'];
+const mk=(label,n,val,dot)=>{const b=document.createElement('button');b.className='chip';b.dataset.spk=val;
+  b.innerHTML=(dot?'<span class="dot" style="background:'+dot+'"></span>':'')+label+'<span class="n">'+fmt(n)+'</span>';
+  chipsEl.insertBefore(b,cntEl);return b;};
+const allChip=mk('全部',CU.length,-1,null); allChip.classList.add('on');
+chipsEl.insertBefore(allChip,chipsEl.firstChild);
+SPK.forEach((name,i)=>{const n=CU.filter(c=>c[3]===i).length; if(n) mk(name,n,i,SC[i]);});
+chipsEl.addEventListener('click',e=>{const b=e.target.closest('.chip'); if(!b)return;
+  chipsEl.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b)); spk=+b.dataset.spk; render();});
+
+const qEl=document.getElementById('q'), swrap=document.getElementById('swrap'), clr=document.getElementById('clr');
+let timer=null;
+qEl.addEventListener('input',()=>{swrap.classList.toggle('has',!!qEl.value);clearTimeout(timer);timer=setTimeout(render,110);});
+clr.addEventListener('click',()=>{qEl.value='';swrap.classList.remove('has');render();qEl.focus();});
+document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&document.activeElement!==qEl){e.preventDefault();qEl.focus();}
+  if(e.key==='Escape'){if(qEl.value){qEl.value='';swrap.classList.remove('has');render();}qEl.blur();}});
+
+const list=document.getElementById('list');
+document.getElementById('modes').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  document.querySelectorAll('#modes button').forEach(x=>x.classList.toggle('on',x===b));
+  list.className='m-'+b.dataset.m;});
+
+const BATCH=200;
+function row(i,q){
+  const c=CU[i];
+  return '<li class="cue" data-i="'+i+'"><span class="d">'+c[2].toFixed(1)+'s</span>'
+    +'<span class="spk s'+c[3]+'">'+SPK[c[3]]+'</span><div class="txt">'
+    +'<p class="en">'+hl(c[0],q)+'</p><p class="zh">'+hl(c[1],q)+'</p></div></li>';
+}
+function chunk(){
+  if(done>=view.length) return;
+  const end=Math.min(done+BATCH,view.length), q=qEl.value.trim().toLowerCase();
+  let h='';
+  for(let k=done;k<end;k++) h+=row(view[k],q);
+  ul.insertAdjacentHTML('beforeend',h); done=end;
+  more.textContent=done<view.length?('已显示 '+fmt(done)+' / '+fmt(view.length)+' 句，继续下滑'):'';
+}
+function render(){
+  const q=qEl.value.trim().toLowerCase();
+  view=[];
+  for(let i=0;i<CU.length;i++){
+    if(spk>=0&&CU[i][3]!==spk) continue;
+    if(q&&!lowS[i].includes(q)&&!lowZ[i].includes(q)) continue;
+    view.push(i);
+  }
+  done=0; ul.innerHTML=''; chunk();
+  if(!view.length){ul.innerHTML='<li class="cue" style="cursor:default;color:#8a8a94">本册内没有匹配的内容，试试切换左侧字母卷或清空关键词</li>';more.textContent='';}
+  cntEl.textContent=q?('命中 '+fmt(view.length)+' 句'):(fmt(view.length)+' 句 · 本册');
+}
+const sentinel=document.createElement('div'); more.after(sentinel);
+new IntersectionObserver(es=>{if(es[0].isIntersecting)chunk();},{rootMargin:'800px'}).observe(sentinel);
+
+const toast=document.getElementById('toast'); let tt=null;
+function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1500);}
+function copyText(s){
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(s).then(()=>say('已复制'),()=>fb(s));}
+  else fb(s);}
+function fb(s){const ta=document.createElement('textarea');ta.value=s;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();try{document.execCommand('copy');say('已复制');}catch(e){say('复制失败');}
+  document.body.removeChild(ta);}
+ul.addEventListener('click',e=>{const li=e.target.closest('.cue'); if(!li||!li.dataset.i)return;
+  const c=CU[+li.dataset.i]; copyText(c[0]+'\n'+c[1]);});
+
+render();
+})();
+</script>
+</body>
+</html>
