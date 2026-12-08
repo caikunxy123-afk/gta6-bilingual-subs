@@ -1,0 +1,11 @@
+# 本项目只依赖 Python 标准库（sqlite3 / zlib / urllib / json / csv）。
+# 无需 pip install。
+#
+# 额外要求（非 Python 包）：
+#   1. Python >= 3.10
+#   2. zstd 命令行工具，用于解压警频字幕库
+#      - Windows: https://github.com/facebook/zstd/releases  或 scoop install zstd
+#      - macOS:   brew install zstd
+#      - Linux:   apt install zstd
+#
+# 磁盘占用：库文件约 900 MB，生成结果约 210 MB。
