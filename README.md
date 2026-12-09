@@ -2,9 +2,9 @@
 
 从 [Veyra](https://github.com/Likely7/Veyra-NRVideo) 的 GameSub 字幕库里提取游戏内文本，生成**可离线搜索的中英对照页面**。
 
-四类内容共 **1,249,341 句**：电台与播客、歌曲歌词、街头 NPC 对话、警用无线电台词。仓库里只有脚本，数据在你本机生成。
+四类内容共 **1,249,341 句**：电台与播客、歌曲歌词、街头 NPC 对话、警用无线电台词。仓库里只有脚本，数据在release。
 
-> 本项目只做「提取 + 排版」，不含任何音频或游戏文件。游戏文本版权归 Rockstar Games / Take-Two，详见 [NOTICE.md](NOTICE.md)。
+> 本项目不含任何音频或游戏文件。游戏文本版权归 Rockstar Games / Take-Two，详见 [NOTICE.md](NOTICE.md)。
 
 ---
 
